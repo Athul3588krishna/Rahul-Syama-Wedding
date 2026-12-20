@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background-color: #f8f1e1;
+    color: #2d040d;
+    overflow-x: hidden;
+  }
+}
+
+/* Antique Gold Foil Typography */
+.gold-text-gradient {
+  background: linear-gradient(180deg, #fff9df 0%, #f1d478 44%, #c2911d 84%, #8a6412 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Engraved Deep Maroon Serif Ink */
+.maroon-foil-text {
+  background: linear-gradient(180deg, #721024 0%, #440713 55%, #210208 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Travancore Silk & Sandalwood Canvas */
+.royal-silk-canvas {
+  background-color: #f8f1e1;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
+    radial-gradient(circle at 10% 60%, rgba(185, 139, 79, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 90% 40%, rgba(212, 175, 55, 0.09) 0%, transparent 45%);
+}
+
+/* Deep Royal Maroon Heritage Band */
+.royal-maroon-band {
+  background-color: #2b040c;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 65%),
+    radial-gradient(circle at 85% 85%, rgba(185, 139, 79, 0.12) 0%, transparent 50%),
+    radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Traditional Kerala Kasavu Gold Border Weave */
+.kasavu-weave-bar {
+  background: repeating-linear-gradient(
+    90deg,
+    #d4af37 0px,
+    #d4af37 8px,
+    #fdf5d7 8px,
+    #fdf5d7 12px,
+    #8a6412 12px,
+    #8a6412 15px
+  );
+}
+
+/* Sculpted Scroll Parchment Elevation */
+.thaliyola-scroll {
+  box-shadow:
+    0 24px 65px rgba(28, 3, 8, 0.35),
+    inset 0 0 38px rgba(185, 139, 79, 0.16);
+}
+
+/* Floating Petals Animation */
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(48vh) translateX(22px) rotate(170deg);
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-18px) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift linear infinite;
+}
+
+/* Gold Particle Shimmer */
+@keyframes goldFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.2);
+    opacity: 0.85;
+  }
+}
+
+.animate-gold-particle {
+  animation: goldFloat ease-in-out infinite;
+}
+
+/* Nilavilakku Lamp Flame Flicker */
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) skewX(0deg);
+    opacity: 0.94;
+  }
+  35% {
+    transform: scaleY(1.08) scaleX(0.94) skewX(1.5deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.96) scaleX(1.04) skewX(-1.5deg);
+    opacity: 0.92;
+  }
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: flameFlicker 1.5s ease-in-out infinite;
+}
+
+/* Temple Bell Gentle Sway */
+@keyframes bellSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-bell-sway {
+  transform-origin: top center;
+  animation: bellSway 4.8s ease-in-out infinite;
+}
+
+/* Button Luxury Gold Shimmer */
+@keyframes goldSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.btn-gold-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 253, 240, 0.45),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  animation: goldSheen 3.8s ease-in-out infinite;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal,
+  .animate-gold-particle,
+  .animate-flame,
+  .animate-bell-sway,
+  .btn-gold-sheen::after,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
