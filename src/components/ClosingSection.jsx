@@ -32,7 +32,7 @@ export default function ClosingSection({ config, reducedMotion = false }) {
           className="h-28 w-28 object-contain drop-shadow-[0_10px_22px_rgba(7,27,38,0.65)] sm:h-32 sm:w-32"
         />
 
-        <p className="mt-6 font-script text-5xl text-foil-100 sm:text-6xl">
+        <p className="mt-6 font-script text-4xl text-foil-100 sm:text-5xl md:text-6xl">
           {config.invitationMessage.closingNote}
         </p>
 
@@ -52,7 +52,7 @@ export default function ClosingSection({ config, reducedMotion = false }) {
           സ്നേഹാദരങ്ങളോടെ, രാഹുലിന്റെയും ശ്യാമയുടെയും കുടുംബാംഗങ്ങൾ
         </p>
 
-        <div className="mt-8 border-y border-dotted border-aqua-300/45 px-6 py-2 font-cinzel text-xs uppercase tracking-[0.22em] text-foil-100">
+        <div className="mt-8 border-y border-dotted border-aqua-300/45 px-4 py-2 font-cinzel text-[11px] uppercase tracking-[0.18em] text-foil-100 sm:px-6 sm:text-xs sm:tracking-[0.22em]">
           {config.groom.name} &amp; {config.bride.name} &bull; {config.date.display}
         </div>
       </motion.div>

@@ -33,7 +33,7 @@ export default function BrideAndGroom({ config, reducedMotion = false }) {
           <p className="font-malayalam text-sm font-semibold text-[#0b2938]">
             വരനും വധുവും
           </p>
-          <h2 className="mt-1 font-script text-5xl text-[#071b26] sm:text-6xl">
+          <h2 className="mt-1 font-script text-4xl text-[#071b26] sm:text-5xl lg:text-6xl">
             Bride &amp; Groom
           </h2>
           <div className="mx-auto mt-3 flex items-center justify-center gap-3">
@@ -87,13 +87,13 @@ export default function BrideAndGroom({ config, reducedMotion = false }) {
                     {config.groom.malayalamTitle}
                   </span>
                 </span>
-                <h3 className="mt-1 font-script text-4xl text-[#071b26] sm:text-5xl">
+                <h3 className="mt-1 font-script text-3xl text-[#071b26] sm:text-4xl lg:text-5xl">
                   {config.groom.name}
                 </h3>
 
                 <div className="my-2 flex items-center gap-4">
                   <span className="h-px w-12 bg-[#0b2938]/40" />
-                  <span className="font-script text-3xl text-[#10394d]">&amp;</span>
+                  <span className="font-script text-2xl text-[#10394d] sm:text-3xl">&amp;</span>
                   <span className="h-px w-12 bg-[#0b2938]/40" />
                 </div>
 
@@ -103,12 +103,12 @@ export default function BrideAndGroom({ config, reducedMotion = false }) {
                     {config.bride.malayalamTitle}
                   </span>
                 </span>
-                <h3 className="mt-1 font-script text-4xl text-[#071b26] sm:text-5xl">
+                <h3 className="mt-1 font-script text-3xl text-[#071b26] sm:text-4xl lg:text-5xl">
                   {config.bride.name}
                 </h3>
 
-                <div className="mt-4 inline-flex items-center gap-2 border-y border-dotted border-[#0b2938]/55 px-5 py-1.5 font-serif text-sm font-bold text-[#071b26]">
-                  <CalendarDays className="h-4 w-4 text-[#10394d]" />
+                <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-y border-dotted border-[#0b2938]/55 px-4 py-1.5 font-serif text-xs font-bold text-[#071b26] sm:px-5 sm:text-sm">
+                  <CalendarDays className="h-4 w-4 shrink-0 text-[#10394d]" />
                   <span>
                     {config.date.display} &bull; Muhurtham {config.muhurtham}
                   </span>

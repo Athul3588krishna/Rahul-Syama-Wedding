@@ -87,17 +87,17 @@ function InvitationDetailsText({ config, compact = false }) {
       {/* Printed Card Dotted 3-Column Date / Venue / Muhurtham Block */}
       <div
         className={`grid w-full max-w-[390px] grid-cols-3 border-y border-dotted border-[#0b2938]/70 ${
-          compact ? 'mt-5 py-3' : 'mt-3 py-2'
+          compact ? 'mt-4 py-2.5 sm:mt-5 sm:py-3' : 'mt-2.5 py-2'
         }`}
       >
-        <div className="flex flex-col items-center justify-center px-1.5">
-          <span className={`font-serif font-bold text-[#071b26] ${compact ? 'text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
+        <div className="flex flex-col items-center justify-center px-1 sm:px-1.5">
+          <span className={`font-serif font-bold text-[#071b26] ${compact ? 'text-xs sm:text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
             {config.date.dayOfWeek}
           </span>
-          <div className="my-1 flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#071b26] font-sans text-sm font-bold text-[#071b26]">
+          <div className="my-1 flex h-7 w-7 items-center justify-center rounded-md border-2 border-[#071b26] font-sans text-xs font-bold text-[#071b26] sm:h-8 sm:w-8 sm:text-sm">
             {config.date.dayNumber}
           </div>
-          <span className={`font-serif font-bold leading-tight text-[#071b26] ${compact ? 'text-[12.5px]' : 'text-[10.5px] xl:text-[11.5px]'}`}>
+          <span className={`font-serif font-bold leading-tight text-[#071b26] ${compact ? 'text-[11px] sm:text-[12.5px]' : 'text-[10.5px] xl:text-[11.5px]'}`}>
             {config.date.year}
             <br />
             {config.date.month}
@@ -108,26 +108,26 @@ function InvitationDetailsText({ config, compact = false }) {
           href={directionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col items-center justify-center border-x border-dotted border-[#0b2938]/70 px-1.5 text-[#071b26] transition hover:text-[#1b6d8f]"
+          className="group flex flex-col items-center justify-center border-x border-dotted border-[#0b2938]/70 px-1 text-[#071b26] transition hover:text-[#1b6d8f] sm:px-1.5"
           title="Open venue in Google Maps"
         >
-          <span className={`font-serif font-bold ${compact ? 'text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
+          <span className={`font-serif font-bold ${compact ? 'text-xs sm:text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
             Venue
           </span>
-          <MapPin className="my-1 h-5 w-5 text-[#071b26] transition group-hover:scale-110" strokeWidth={2} />
-          <span className={`font-serif font-bold leading-tight ${compact ? 'text-[11.5px]' : 'text-[10px] xl:text-[11px]'}`}>
+          <MapPin className="my-1 h-4 w-4 text-[#071b26] transition group-hover:scale-110 sm:h-5 sm:w-5" strokeWidth={2} />
+          <span className={`font-serif font-bold leading-tight ${compact ? 'text-[10px] sm:text-[11.5px]' : 'text-[10px] xl:text-[11px]'}`}>
             {config.venueShortLine1}
             <br />
             {config.venueShortLine2}
           </span>
         </a>
 
-        <div className="flex flex-col items-center justify-center px-1.5">
-          <span className={`font-serif font-bold text-[#071b26] ${compact ? 'text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
+        <div className="flex flex-col items-center justify-center px-1 sm:px-1.5">
+          <span className={`font-serif font-bold text-[#071b26] ${compact ? 'text-xs sm:text-[13.5px]' : 'text-[11px] xl:text-[12px]'}`}>
             Muhurtham
           </span>
-          <Clock className="my-1 h-5 w-5 text-[#071b26]" strokeWidth={2} />
-          <span className={`font-serif font-bold leading-tight text-[#071b26] ${compact ? 'text-[12.5px]' : 'text-[10.5px] xl:text-[11.5px]'}`}>
+          <Clock className="my-1 h-4 w-4 text-[#071b26] sm:h-5 sm:w-5" strokeWidth={2} />
+          <span className={`font-serif font-bold leading-tight text-[#071b26] ${compact ? 'text-[10.5px] sm:text-[12.5px]' : 'text-[10.5px] xl:text-[11.5px]'}`}>
             10:30 am
             <br />
             to
@@ -169,7 +169,7 @@ export default function PrintedCardExperience({
   return (
     <section
       id="invitation"
-      className="kailasa-stage relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-3 py-10 text-aqua-50 sm:px-6 sm:py-12"
+      className="kailasa-stage relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-3 py-8 text-aqua-50 sm:px-6 sm:py-12"
       aria-label="Interactive Wedding Invitation Card"
     >
       {/* Subtle Background Mandala Silhouette Behind Stage */}
@@ -181,12 +181,12 @@ export default function PrintedCardExperience({
           strokeColor="#cde7ef"
           accentColor="#f6d881"
           spin={!reducedMotion}
-          className="h-[680px] w-[680px] sm:h-[820px] sm:w-[820px]"
+          className="h-[520px] w-[520px] sm:h-[680px] sm:w-[680px] lg:h-[820px] lg:w-[820px]"
         />
       </div>
 
       {/* Crisp Top Invocation Label */}
-      <p className="relative z-20 mb-5 text-center font-malayalam text-sm font-medium text-aqua-50 sm:mb-7 sm:text-base">
+      <p className="relative z-20 mb-4 px-2 text-center font-malayalam text-xs font-medium leading-relaxed text-aqua-50 sm:mb-6 sm:text-sm md:text-base">
         ഓം ശ്രീ ഗണേശായ നമഃ &bull; <span className="font-serif tracking-wide">Rahul Krishna R &amp; Syama V</span>
       </p>
 
@@ -194,7 +194,7 @@ export default function PrintedCardExperience({
           DESKTOP / TABLET: 1:1 LIVE HORIZONTAL SLIDING PRINTED CARD
           ==================================================================== */}
       <div className="relative z-20 hidden w-full max-w-[1160px] lg:block">
-        <div className="relative aspect-[1160/580] w-full">
+        <div className="relative min-h-[550px] w-full lg:aspect-[1160/590] xl:min-h-[590px]">
           {/* WING 1 (Center Panel): Cleanly separated mandala | vertical note | invitation text */}
           <motion.div
             initial={false}
@@ -221,18 +221,18 @@ export default function PrintedCardExperience({
             {/* Vertical Script Gutter placed cleanly BETWEEN mandala and text */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-10 left-[25.5%] top-10 z-10 hidden flex-col items-center justify-center xl:flex"
+              className="pointer-events-none absolute bottom-10 left-[23.5%] top-10 z-10 flex flex-col items-center justify-center xl:left-[25.5%]"
             >
-              <span className="h-14 w-px bg-[#0b2938]/55" />
+              <span className="h-12 w-px bg-[#0b2938]/55 xl:h-14" />
               <span className="h-1.5 w-1.5 rounded-full bg-[#0b2938]/80" />
-              <span className="vertical-invite-note my-2 font-script text-[18px] leading-none text-[#071b26]">
+              <span className="vertical-invite-note my-2 font-script text-[16px] leading-none text-[#071b26] xl:text-[18px]">
                 {config.invitationMessage.verticalNote}
               </span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#0b2938]/80" />
-              <span className="h-14 w-px bg-[#0b2938]/55" />
+              <span className="h-12 w-px bg-[#0b2938]/55 xl:h-14" />
             </div>
 
-            <div className="relative z-10 h-full w-full pl-[24%] xl:pl-[31%]">
+            <div className="relative z-10 h-full w-full pl-[28%] xl:pl-[31%]">
               <InvitationDetailsText config={config} />
             </div>
           </motion.div>
@@ -392,7 +392,7 @@ export default function PrintedCardExperience({
       {/* ====================================================================
           MOBILE / TABLET (<lg): TOUCH-FRIENDLY SLIDE-OUT CARD EXPERIENCE
           ==================================================================== */}
-      <div className="relative z-20 w-full max-w-[420px] lg:hidden">
+      <div className="relative z-20 w-full max-w-[360px] sm:max-w-[460px] md:max-w-[520px] lg:hidden">
         <AnimatePresence mode="wait">
           {!isOpen ? (
             <motion.div
@@ -410,7 +410,7 @@ export default function PrintedCardExperience({
                   onOpen()
                 }
               }}
-              className="relative mx-auto cursor-pointer pr-10"
+              className="relative mx-auto cursor-pointer pr-8 sm:pr-12"
             >
               {/* Peeking Right Ice-Blue Mandala Wing */}
               <div className="aqua-card-paper absolute bottom-3 right-0 top-3 w-[44%] overflow-hidden rounded-r-md shadow-card">
@@ -445,17 +445,17 @@ export default function PrintedCardExperience({
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-peacock-950/95 via-peacock-950/60 to-transparent"
                 />
                 <p
-                  className="pointer-events-none absolute inset-x-0 bottom-6 text-center font-script text-4xl leading-[1.04] text-white"
+                  className="pointer-events-none absolute inset-x-0 bottom-5 text-center font-script text-3xl leading-[1.04] text-white sm:bottom-6 sm:text-4xl"
                   style={{ textShadow: '0 2px 10px rgba(7, 27, 38, 0.9)' }}
                 >
-                  {config.groom.shortName} <span className="text-3xl text-foil-100">&amp;</span>
+                  {config.groom.shortName} <span className="text-2xl text-foil-100 sm:text-3xl">&amp;</span>
                   <br />
                   {config.bride.shortName}
                 </p>
               </div>
 
               {/* Die-Cut Ganesha–Om Seal */}
-              <div className="absolute right-1 top-1/2 z-30 h-24 w-24 -translate-y-1/2">
+              <div className="absolute right-0.5 top-1/2 z-30 h-20 w-20 -translate-y-1/2 sm:right-1 sm:h-24 sm:w-24">
                 {!reducedMotion && (
                   <span
                     aria-hidden="true"

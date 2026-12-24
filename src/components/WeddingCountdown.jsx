@@ -18,7 +18,7 @@ function AquaMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
   const formatted = String(value).padStart(2, '0')
 
   return (
-    <div className="relative mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-foil-300 bg-gradient-to-b from-aqua-50 via-aqua-100 to-aqua-200 shadow-seal sm:h-44 sm:w-44">
+    <div className="relative mx-auto flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-foil-300 bg-gradient-to-b from-aqua-50 via-aqua-100 to-aqua-200 shadow-seal sm:h-40 sm:w-40 md:h-44 md:w-44">
       <div className="pointer-events-none absolute inset-1.5 rounded-full border border-peacock-900/25" />
       <div className="pointer-events-none absolute inset-3 rounded-full border border-dashed border-peacock-700/40" />
       <span
@@ -26,9 +26,9 @@ function AquaMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
         className="absolute -top-2 h-3.5 w-3.5 rotate-45 border border-foil-200 bg-peacock-700 shadow"
       />
 
-      <div className="relative flex h-12 items-center justify-center overflow-hidden sm:h-14">
+      <div className="relative flex h-10 items-center justify-center overflow-hidden sm:h-14">
         {reducedMotion ? (
-          <span className="font-cinzel text-3xl font-bold tabular-nums text-peacock-950 sm:text-4xl">
+          <span className="font-cinzel text-2xl font-bold tabular-nums text-peacock-950 sm:text-3xl md:text-4xl">
             {formatted}
           </span>
         ) : (
@@ -39,7 +39,7 @@ function AquaMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -12, opacity: 0 }}
               transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="font-cinzel text-3xl font-bold tabular-nums text-peacock-950 sm:text-4xl"
+              className="font-cinzel text-2xl font-bold tabular-nums text-peacock-950 sm:text-3xl md:text-4xl"
             >
               {formatted}
             </motion.span>
@@ -47,10 +47,10 @@ function AquaMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
         )}
       </div>
 
-      <span className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-peacock-800">
+      <span className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-peacock-800 sm:text-[11px] sm:tracking-[0.22em]">
         {label}
       </span>
-      <span className="mt-0.5 font-malayalam text-xs text-peacock-700">
+      <span className="mt-0.5 font-malayalam text-[11px] text-peacock-700 sm:text-xs">
         {malayalamLabel}
       </span>
     </div>
@@ -97,10 +97,10 @@ export default function WeddingCountdown({ config, reducedMotion = false }) {
           <p className="font-malayalam text-sm font-medium text-aqua-50">
             ശുഭ മുഹൂർത്തത്തിലേക്ക്
           </p>
-          <h2 className="mt-1 font-script text-5xl text-foil-100 sm:text-6xl">
+          <h2 className="mt-1 font-script text-4xl text-foil-100 sm:text-5xl md:text-6xl">
             Counting Down
           </h2>
-          <p className="mt-1 font-cinzel text-xs uppercase tracking-[0.26em] text-aqua-100">
+          <p className="mt-1 font-cinzel text-[11px] uppercase tracking-[0.2em] text-aqua-100 sm:text-xs sm:tracking-[0.26em]">
             {config.date.display} &bull; {config.muhurtham}
           </p>
         </motion.div>
@@ -115,7 +115,7 @@ export default function WeddingCountdown({ config, reducedMotion = false }) {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5"
+            className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 sm:grid-cols-4 sm:gap-5"
           >
             <AquaMandalaDial
               value={time.days}

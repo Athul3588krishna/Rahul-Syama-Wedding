@@ -36,7 +36,7 @@ export default function WeddingVenue({ config, reducedMotion = false }) {
           <p className="font-malayalam text-sm font-semibold text-[#0b2938]">
             വിവാഹ വേദി
           </p>
-          <h2 className="mt-1 font-script text-5xl text-[#071b26] sm:text-6xl">
+          <h2 className="mt-1 font-script text-4xl text-[#071b26] sm:text-5xl lg:text-6xl">
             Wedding Venue
           </h2>
           <div className="mx-auto mt-3 flex items-center justify-center gap-3">
@@ -69,7 +69,7 @@ export default function WeddingVenue({ config, reducedMotion = false }) {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-4">
+            <div className="flex w-full shrink-0 items-center justify-center gap-4 sm:w-auto">
               {config.venueQrUrl && (
                 <a
                   href={directionsUrl}
@@ -90,7 +90,7 @@ export default function WeddingVenue({ config, reducedMotion = false }) {
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-foil-sheen relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-foil-200 bg-gradient-to-r from-foil-400 via-foil-200 to-foil-400 px-6 py-2.5 font-cinzel text-xs font-bold uppercase tracking-wider text-peacock-950 shadow-lg transition hover:scale-[1.04]"
+                className="btn-foil-sheen relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-foil-200 bg-gradient-to-r from-foil-400 via-foil-200 to-foil-400 px-6 py-2.5 font-cinzel text-xs font-bold uppercase tracking-wider text-peacock-950 shadow-lg transition hover:scale-[1.04] sm:w-auto"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 <span>Get Directions</span>
@@ -102,7 +102,7 @@ export default function WeddingVenue({ config, reducedMotion = false }) {
           <iframe
             title={venueSet ? `${config.venueName} Google Map` : 'Wedding Venue Map'}
             src={embedUrl}
-            className="block h-72 w-full border-0 sm:h-96"
+            className="block h-64 w-full border-0 sm:h-80 md:h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

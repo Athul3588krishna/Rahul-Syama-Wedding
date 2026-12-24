@@ -154,7 +154,7 @@ export default function BackgroundMusic({ startTrigger = false }) {
       />
 
       {!audioFailed && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-2">
+        <div className="fixed bottom-3 right-3 z-50 flex items-center gap-2 sm:bottom-4 sm:right-4">
           {/* Replay Pill when finished, or subtle Replay icon anytime after starting */}
           {status === 'ended' ? (
             <button

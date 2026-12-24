@@ -23,14 +23,10 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  // Lock page scrolling while the printed card is still closed
+  // Allow vertical scroll on short screens while closed; sections below remain unmounted until opened
   useEffect(() => {
-    document.documentElement.style.overflow = cardOpen ? '' : 'hidden'
-    document.body.style.overflow = cardOpen ? '' : 'hidden'
-    return () => {
-      document.documentElement.style.overflow = ''
-      document.body.style.overflow = ''
-    }
+    document.documentElement.style.overflow = ''
+    document.body.style.overflow = ''
   }, [cardOpen])
 
   const handleOpenCard = useCallback(() => {
@@ -53,11 +49,7 @@ export default function App() {
   }, [reducedMotion])
 
   return (
-    <div
-      className={`kailasa-stage relative text-aqua-50 ${
-        cardOpen ? 'min-h-screen' : 'h-screen overflow-hidden'
-      }`}
-    >
+    <div className="kailasa-stage relative min-h-[100dvh] text-aqua-50">
       <FlowerParticles
         petalCount={8}
         goldCount={14}
