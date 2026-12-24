@@ -26,7 +26,7 @@
       rgba(191, 226, 238, 0.55) 48%,
       rgba(220, 240, 246, 0.82) 100%
     ),
-    url('/assets/images/aqua-watercolor-bg.jpg');
+    url('./assets/aqua-watercolor-bg.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -48,7 +48,7 @@
     radial-gradient(ellipse 90% 55% at 50% 0%, rgba(241, 249, 252, 0.8) 0%, transparent 65%),
     radial-gradient(circle at 8% 75%, rgba(132, 191, 212, 0.22) 0%, transparent 48%),
     radial-gradient(circle at 92% 30%, rgba(132, 191, 212, 0.18) 0%, transparent 45%),
-    url('/assets/images/aqua-watercolor-bg.jpg');
+    url('./assets/aqua-watercolor-bg.jpg');
   background-size: cover;
   background-position: center;
 }

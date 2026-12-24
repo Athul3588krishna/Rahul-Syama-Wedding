@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 
-const AUDIO_SRC = '/assets/audio/wedding-music.mp3'
+const AUDIO_SRC = `${import.meta.env.BASE_URL}assets/audio/wedding-music.mp3`
 const MAX_PLAY_SECONDS = 30
 const FADE_OUT_AT_SECONDS = 28
 const TARGET_VOLUME = 0.5

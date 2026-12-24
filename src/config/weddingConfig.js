@@ -4,14 +4,16 @@
  * Update images, muhurtham, venue details, or mapsQuery here.
  */
 
+const BASE = import.meta.env.BASE_URL
+
 export const WEDDING_CONFIG = {
-  shivaParvatiCoverUrl: '/assets/images/shiva-parvati-cover.jpg',
-  ganeshaOmSealUrl: '/assets/images/ganesha-om-seal.png',
-  aquaWatercolorBgUrl: '/assets/images/aqua-watercolor-bg.jpg',
-  venueQrUrl: '/assets/images/venue-qr.png',
-  couplePhotoUrl: '/assets/images/couple-photo.jpg',
+  shivaParvatiCoverUrl: `${BASE}assets/images/shiva-parvati-cover.jpg`,
+  ganeshaOmSealUrl: `${BASE}assets/images/ganesha-om-seal.png`,
+  aquaWatercolorBgUrl: `${BASE}assets/images/aqua-watercolor-bg.jpg`,
+  venueQrUrl: `${BASE}assets/images/venue-qr.png`,
+  couplePhotoUrl: `${BASE}assets/images/couple-photo.jpg`,
   couplePhotoAlt: 'Rahul Krishna R and Syama V',
-  saveTheDateImageUrl: '/assets/images/save-the-date.jpg',
+  saveTheDateImageUrl: `${BASE}assets/images/save-the-date.jpg`,
   saveTheDateImageAlt: 'Save the Date — January 24, 2027 — Rahul Krishna R and Syama V',
 
   groom: {

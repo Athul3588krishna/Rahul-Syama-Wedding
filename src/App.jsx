@@ -37,7 +37,7 @@ export default function App() {
     setCardOpen(true)
     if (!musicTrigger) {
       try {
-        const bell = new Audio('/assets/audio/temple-bell.wav')
+        const bell = new Audio(`${import.meta.env.BASE_URL}assets/audio/temple-bell.wav`)
         bell.volume = 0.34
         bell.play().catch(() => {})
       } catch {
