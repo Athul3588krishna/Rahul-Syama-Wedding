@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { OrnamentalDivider } from './KeralaMotifs'
+import { PeacockMandalaSVG } from './MandalaArtwork'
 
 function computeRemaining(targetIso) {
   const targetMs = new Date(targetIso).getTime()
@@ -14,23 +14,21 @@ function computeRemaining(targetIso) {
   }
 }
 
-function BrassMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
+function AquaMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
   const formatted = String(value).padStart(2, '0')
 
   return (
-    <div className="relative mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-gold-500/80 bg-gradient-to-b from-ivory-50 via-ivory-100 to-sandalwood-100 shadow-[0_14px_34px_rgba(45,4,13,0.14),inset_0_0_24px_rgba(212,175,55,0.18)] sm:h-44 sm:w-44">
-      {/* Inner Concentric Dashed Brass Ring */}
-      <div className="pointer-events-none absolute inset-2 rounded-full border border-dashed border-gold-600/45" />
-
-      {/* Top Lotus Jewel Dot */}
+    <div className="relative mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-foil-300 bg-gradient-to-b from-aqua-50 via-aqua-100 to-aqua-200 shadow-seal sm:h-44 sm:w-44">
+      <div className="pointer-events-none absolute inset-1.5 rounded-full border border-peacock-900/25" />
+      <div className="pointer-events-none absolute inset-3 rounded-full border border-dashed border-peacock-700/40" />
       <span
         aria-hidden="true"
-        className="absolute -top-1.5 h-3 w-3 rotate-45 border border-gold-200 bg-maroon-800"
+        className="absolute -top-2 h-3.5 w-3.5 rotate-45 border border-foil-200 bg-peacock-700 shadow"
       />
 
-      <div className="relative flex h-11 items-center justify-center overflow-hidden sm:h-14">
+      <div className="relative flex h-12 items-center justify-center overflow-hidden sm:h-14">
         {reducedMotion ? (
-          <span className="maroon-foil-text font-cinzel text-3xl font-bold tabular-nums sm:text-4xl">
+          <span className="font-cinzel text-3xl font-bold tabular-nums text-peacock-950 sm:text-4xl">
             {formatted}
           </span>
         ) : (
@@ -41,7 +39,7 @@ function BrassMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -12, opacity: 0 }}
               transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="maroon-foil-text font-cinzel text-3xl font-bold tabular-nums sm:text-4xl"
+              className="font-cinzel text-3xl font-bold tabular-nums text-peacock-950 sm:text-4xl"
             >
               {formatted}
             </motion.span>
@@ -49,10 +47,10 @@ function BrassMandalaDial({ value, label, malayalamLabel, reducedMotion }) {
         )}
       </div>
 
-      <span className="mt-1 font-cinzel text-[11px] font-bold uppercase tracking-[0.2em] text-maroon-800 sm:text-xs">
+      <span className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-peacock-800">
         {label}
       </span>
-      <span className="mt-0.5 font-malayalam text-[11px] text-sandalwood-700">
+      <span className="mt-0.5 font-malayalam text-xs text-peacock-700">
         {malayalamLabel}
       </span>
     </div>
@@ -74,70 +72,75 @@ export default function WeddingCountdown({ config, reducedMotion = false }) {
   return (
     <section
       id="countdown"
-      className="royal-silk-canvas px-4 py-16 text-center sm:px-6 sm:py-20"
+      className="kailasa-stage relative overflow-hidden border-y border-foil-300/40 px-5 py-20 text-center text-aqua-50 sm:px-8 sm:py-24"
     >
-      <div className="mx-auto max-w-4xl">
+      {/* Contained Faint Spinning Mandala (clipped cleanly by section overflow-hidden) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.1]"
+      >
+        <PeacockMandalaSVG
+          strokeColor="#cde7ef"
+          accentColor="#f6d881"
+          spin={!reducedMotion}
+          className="h-[540px] w-[540px] sm:h-[620px] sm:w-[620px]"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-4xl">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
         >
-          <p className="font-malayalam text-sm font-medium text-sandalwood-700 sm:text-base">
+          <p className="font-malayalam text-sm font-medium text-aqua-50">
             ശുഭ മുഹൂർത്തത്തിലേക്ക്
           </p>
-          <h2 className="maroon-foil-text mt-1 font-cinzel text-2xl font-bold tracking-wider sm:text-4xl">
-            {config.date.display}
+          <h2 className="mt-1 font-script text-5xl text-foil-100 sm:text-6xl">
+            Counting Down
           </h2>
-          <OrnamentalDivider tone="maroon" className="my-5" />
+          <p className="mt-1 font-cinzel text-xs uppercase tracking-[0.26em] text-aqua-100">
+            {config.date.display} &bull; {config.muhurtham}
+          </p>
         </motion.div>
 
         {time.isPast ? (
-          <div className="mt-8 rounded-full border border-gold-500/60 bg-ivory-50 px-8 py-6 shadow-lg">
-            <p className="maroon-foil-text font-cinzel text-xl font-bold sm:text-2xl">
-              The Auspicious Wedding Day Has Arrived
-            </p>
+          <div className="mt-10 rounded-full border border-foil-300 bg-aqua-100 px-8 py-6 text-peacock-950 shadow-seal">
+            <p className="font-script text-4xl">The Auspicious Wedding Day Has Arrived</p>
           </div>
         ) : (
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.97 }}
+            initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="relative mt-10"
+            className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5"
           >
-            {/* Subtle Horizontal Brass Connector Line Behind Dials on Desktop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-12 right-12 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-gold-500/50 to-transparent sm:block"
+            <AquaMandalaDial
+              value={time.days}
+              label="Days"
+              malayalamLabel="ദിവസം"
+              reducedMotion={reducedMotion}
             />
-
-            <div className="relative z-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-5">
-              <BrassMandalaDial
-                value={time.days}
-                label="Days"
-                malayalamLabel="ദിവസം"
-                reducedMotion={reducedMotion}
-              />
-              <BrassMandalaDial
-                value={time.hours}
-                label="Hours"
-                malayalamLabel="മണിക്കൂർ"
-                reducedMotion={reducedMotion}
-              />
-              <BrassMandalaDial
-                value={time.minutes}
-                label="Minutes"
-                malayalamLabel="മിനിറ്റ്"
-                reducedMotion={reducedMotion}
-              />
-              <BrassMandalaDial
-                value={time.seconds}
-                label="Seconds"
-                malayalamLabel="സെക്കൻഡ്"
-                reducedMotion={reducedMotion}
-              />
-            </div>
+            <AquaMandalaDial
+              value={time.hours}
+              label="Hours"
+              malayalamLabel="മണിക്കൂർ"
+              reducedMotion={reducedMotion}
+            />
+            <AquaMandalaDial
+              value={time.minutes}
+              label="Minutes"
+              malayalamLabel="മിനിറ്റ്"
+              reducedMotion={reducedMotion}
+            />
+            <AquaMandalaDial
+              value={time.seconds}
+              label="Seconds"
+              malayalamLabel="സെക്കൻഡ്"
+              reducedMotion={reducedMotion}
+            />
           </motion.div>
         )}
       </div>

@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react'
 
 /**
- * Floating jasmine petals (Mullapoo), marigold accents, and soft glowing golden particles.
+ * Whisper-Light Floating Gold Foil Sparkles & Soft Ice-Blue/White Petals
  */
 export function FlowerParticles({
-  petalCount = 16,
-  goldCount = 24,
+  petalCount = 8,
+  goldCount = 14,
   reducedMotion = false,
   className = 'fixed inset-0 z-10',
 }) {
@@ -13,23 +13,23 @@ export function FlowerParticles({
     if (reducedMotion) return []
     return Array.from({ length: petalCount }).map((_, i) => ({
       id: i,
-      left: `${(i * 6.8 + 3) % 96}%`,
-      delay: `${((i * 1.35) % 10).toFixed(2)}s`,
-      duration: `${(11 + (i % 5) * 2.4).toFixed(1)}s`,
-      size: 9 + (i % 4) * 3,
-      variant: i % 5 === 0 ? 'marigold' : i % 3 === 0 ? 'ivory' : 'jasmine',
+      left: `${(i * 11.4 + 4) % 95}%`,
+      delay: `${((i * 1.7) % 11).toFixed(2)}s`,
+      duration: `${(14 + (i % 4) * 3).toFixed(1)}s`,
+      size: 7 + (i % 3) * 2.5,
+      variant: i % 3 === 0 ? 'aqua' : 'white',
     }))
   }, [petalCount, reducedMotion])
 
-  const goldMotes = useMemo(() => {
+  const sparkles = useMemo(() => {
     if (reducedMotion) return []
     return Array.from({ length: goldCount }).map((_, i) => ({
       id: i,
-      left: `${(i * 9.7 + 5) % 94}%`,
-      top: `${(i * 13.1 + 7) % 90}%`,
-      size: 2 + (i % 3) * 1.4,
-      delay: `${((i * 0.7) % 5).toFixed(2)}s`,
-      duration: `${(3.2 + (i % 4) * 1.1).toFixed(1)}s`,
+      left: `${(i * 9.8 + 6) % 92}%`,
+      top: `${(i * 13.7 + 7) % 88}%`,
+      size: 2 + (i % 3) * 1.2,
+      delay: `${((i * 0.75) % 5).toFixed(2)}s`,
+      duration: `${(3.8 + (i % 4) * 1.2).toFixed(1)}s`,
     }))
   }, [goldCount, reducedMotion])
 
@@ -37,25 +37,23 @@ export function FlowerParticles({
 
   return (
     <div className={`pointer-events-none overflow-hidden ${className}`} aria-hidden="true">
-      {/* Glowing Golden Particles */}
-      {goldMotes.map((m) => (
+      {sparkles.map((s) => (
         <span
-          key={`g-${m.id}`}
-          className="animate-gold-particle absolute rounded-full"
+          key={`s-${s.id}`}
+          className="animate-mist-sparkle absolute rounded-full"
           style={{
-            left: m.left,
-            top: m.top,
-            width: `${m.size}px`,
-            height: `${m.size}px`,
-            animationDelay: m.delay,
-            animationDuration: m.duration,
-            background: 'radial-gradient(circle, #fff8d6 0%, #e7c45e 65%, transparent 100%)',
-            boxShadow: '0 0 10px rgba(231, 196, 94, 0.75)',
+            left: s.left,
+            top: s.top,
+            width: `${s.size}px`,
+            height: `${s.size}px`,
+            animationDelay: s.delay,
+            animationDuration: s.duration,
+            background: 'radial-gradient(circle, #fff2c2 0%, #e5bc54 65%, transparent 100%)',
+            boxShadow: '0 0 8px rgba(246, 216, 129, 0.7)',
           }}
         />
       ))}
 
-      {/* Floating Jasmine & Marigold Petals */}
       {petals.map((p) => (
         <span
           key={`p-${p.id}`}
@@ -67,15 +65,10 @@ export function FlowerParticles({
             animationDelay: p.delay,
             animationDuration: p.duration,
             background:
-              p.variant === 'marigold'
-                ? 'radial-gradient(circle at 35% 30%, #fde047, #d97706)'
-                : p.variant === 'ivory'
-                  ? 'radial-gradient(circle at 35% 30%, #fffdf7, #ead6ae)'
-                  : 'radial-gradient(circle at 35% 30%, #ffffff, #f6e29c 85%)',
-            boxShadow:
-              p.variant === 'marigold'
-                ? '0 0 8px rgba(245, 158, 11, 0.35)'
-                : '0 0 8px rgba(255, 250, 235, 0.42)',
+              p.variant === 'aqua'
+                ? 'radial-gradient(circle at 35% 30%, #f1f9fc, #a9d5e4 88%)'
+                : 'radial-gradient(circle at 35% 30%, #ffffff, #d9eef5 92%)',
+            boxShadow: '0 2px 6px rgba(11, 41, 56, 0.14)',
             borderRadius: '72% 28% 68% 32% / 64% 38% 62% 36%',
           }}
         />

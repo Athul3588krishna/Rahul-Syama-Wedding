@@ -10,85 +10,121 @@
 
   body {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    background-color: #f8f1e1;
-    color: #2d040d;
+    background-color: #d6ecf3;
+    color: #0b2938;
     overflow-x: hidden;
   }
 }
 
-/* Antique Gold Foil Typography */
-.gold-text-gradient {
-  background: linear-gradient(180deg, #fff9df 0%, #f1d478 44%, #c2911d 84%, #8a6412 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Engraved Deep Maroon Serif Ink */
-.maroon-foil-text {
-  background: linear-gradient(180deg, #721024 0%, #440713 55%, #210208 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Travancore Silk & Sandalwood Canvas */
-.royal-silk-canvas {
-  background-color: #f8f1e1;
+/* Soft Powdery Ice-Blue Watercolor Card Paper */
+.aqua-card-paper {
+  background-color: #cde7ef;
   background-image:
-    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 65%),
-    radial-gradient(circle at 10% 60%, rgba(185, 139, 79, 0.1) 0%, transparent 45%),
-    radial-gradient(circle at 90% 40%, rgba(212, 175, 55, 0.09) 0%, transparent 45%);
+    linear-gradient(
+      135deg,
+      rgba(222, 241, 247, 0.85) 0%,
+      rgba(191, 226, 238, 0.55) 48%,
+      rgba(220, 240, 246, 0.82) 100%
+    ),
+    url('/assets/images/aqua-watercolor-bg.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
-/* Deep Royal Maroon Heritage Band */
-.royal-maroon-band {
-  background-color: #2b040c;
+/* Ambient Midnight-to-Deep-Teal Stage Backdrop Behind Physical Card */
+.kailasa-stage {
+  background-color: #0c2c3c;
   background-image:
-    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 65%),
-    radial-gradient(circle at 85% 85%, rgba(185, 139, 79, 0.12) 0%, transparent 50%),
-    radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(ellipse 80% 65% at 50% 42%, rgba(37, 145, 184, 0.3) 0%, transparent 65%),
+    radial-gradient(circle at 12% 20%, rgba(169, 213, 228, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(229, 188, 84, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, #071b26 0%, #0e3345 52%, #071b26 100%);
 }
 
-/* Traditional Kerala Kasavu Gold Border Weave */
-.kasavu-weave-bar {
-  background: repeating-linear-gradient(
-    90deg,
-    #d4af37 0px,
-    #d4af37 8px,
-    #fdf5d7 8px,
-    #fdf5d7 12px,
-    #8a6412 12px,
-    #8a6412 15px
-  );
+/* Soft Watercolor Page Section Canvas (matches open card seamlessly) */
+.aqua-section-canvas {
+  background-color: #d9eef5;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(241, 249, 252, 0.8) 0%, transparent 65%),
+    radial-gradient(circle at 8% 75%, rgba(132, 191, 212, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 92% 30%, rgba(132, 191, 212, 0.18) 0%, transparent 45%),
+    url('/assets/images/aqua-watercolor-bg.jpg');
+  background-size: cover;
+  background-position: center;
 }
 
-/* Sculpted Scroll Parchment Elevation */
-.thaliyola-scroll {
-  box-shadow:
-    0 24px 65px rgba(28, 3, 8, 0.35),
-    inset 0 0 38px rgba(185, 139, 79, 0.16);
+/* Vertical Script Line Inside Printed Card */
+.vertical-invite-note {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
-/* Floating Petals Animation */
+/* Slow Subtle Mandala Rotation */
+@keyframes mandalaSlowTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-mandala-turn {
+  animation: mandalaSlowTurn 95s linear infinite;
+}
+
+/* Gentle Pull-Tab Pulse */
+@keyframes pullGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.2;
+  }
+}
+
+.animate-pull-glow {
+  animation: pullGlow 2.4s ease-in-out infinite;
+}
+
+/* Delicate Floating Mist & Foil Sparkles */
+@keyframes mistSparkle {
+  0%,
+  100% {
+    transform: translateY(0px) scale(0.85);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.2);
+    opacity: 0.75;
+  }
+}
+
+.animate-mist-sparkle {
+  animation: mistSparkle ease-in-out infinite;
+}
+
+/* Soft Falling Aqua/White Blossom Petals */
 @keyframes petalDrift {
   0% {
     transform: translateY(-10vh) translateX(0px) rotate(0deg);
     opacity: 0;
   }
-  12% {
-    opacity: 0.9;
+  15% {
+    opacity: 0.55;
   }
   50% {
-    transform: translateY(48vh) translateX(22px) rotate(170deg);
-    opacity: 0.82;
+    transform: translateY(48vh) translateX(20px) rotate(145deg);
+    opacity: 0.45;
   }
   85% {
-    opacity: 0.65;
+    opacity: 0.3;
   }
   100% {
-    transform: translateY(108vh) translateX(-18px) rotate(340deg);
+    transform: translateY(108vh) translateX(-16px) rotate(290deg);
     opacity: 0;
   }
 }
@@ -97,63 +133,8 @@
   animation: petalDrift linear infinite;
 }
 
-/* Gold Particle Shimmer */
-@keyframes goldFloat {
-  0%,
-  100% {
-    transform: translateY(0px) scale(0.9);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translateY(-18px) scale(1.2);
-    opacity: 0.85;
-  }
-}
-
-.animate-gold-particle {
-  animation: goldFloat ease-in-out infinite;
-}
-
-/* Nilavilakku Lamp Flame Flicker */
-@keyframes flameFlicker {
-  0%,
-  100% {
-    transform: scaleY(1) scaleX(1) skewX(0deg);
-    opacity: 0.94;
-  }
-  35% {
-    transform: scaleY(1.08) scaleX(0.94) skewX(1.5deg);
-    opacity: 1;
-  }
-  70% {
-    transform: scaleY(0.96) scaleX(1.04) skewX(-1.5deg);
-    opacity: 0.92;
-  }
-}
-
-.animate-flame {
-  transform-origin: bottom center;
-  animation: flameFlicker 1.5s ease-in-out infinite;
-}
-
-/* Temple Bell Gentle Sway */
-@keyframes bellSway {
-  0%,
-  100% {
-    transform: rotate(-2.5deg);
-  }
-  50% {
-    transform: rotate(2.5deg);
-  }
-}
-
-.animate-bell-sway {
-  transform-origin: top center;
-  animation: bellSway 4.8s ease-in-out infinite;
-}
-
-/* Button Luxury Gold Shimmer */
-@keyframes goldSheen {
+/* Printed Card Gold Foil Sheen */
+@keyframes foilSweep {
   0% {
     transform: translateX(-140%) skewX(-20deg);
   }
@@ -162,19 +143,19 @@
   }
 }
 
-.btn-gold-sheen::after {
+.btn-foil-sheen::after {
   content: '';
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 42%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 253, 240, 0.45),
+    rgba(255, 245, 210, 0.5),
     transparent
   );
   transform: translateX(-140%) skewX(-20deg);
-  animation: goldSheen 3.8s ease-in-out infinite;
+  animation: foilSweep 3.6s ease-in-out infinite;
 }
 
 /* Reduced Motion Accessibility */
@@ -182,13 +163,11 @@
   html {
     scroll-behavior: auto;
   }
+  .animate-mandala-turn,
+  .animate-pull-glow,
+  .animate-mist-sparkle,
   .animate-petal,
-  .animate-gold-particle,
-  .animate-flame,
-  .animate-bell-sway,
-  .btn-gold-sheen::after,
-  .animate-pulse,
-  .animate-bounce {
+  .btn-foil-sheen::after {
     animation: none !important;
   }
 }

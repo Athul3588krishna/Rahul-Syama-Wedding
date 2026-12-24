@@ -6,86 +6,103 @@ import {
   buildDirectionsUrl,
   buildMapEmbedUrl,
 } from '../config/weddingConfig'
-import { OrnamentalDivider } from './KeralaMotifs'
+import { PeacockMandalaSVG } from './MandalaArtwork'
 
 export default function WeddingVenue({ config, reducedMotion = false }) {
   const venueSet = Boolean(config.venueName && config.venueName.trim())
   const addressSet = Boolean(config.venueAddress && config.venueAddress.trim())
-
   const embedUrl = buildMapEmbedUrl(config)
   const directionsUrl = buildDirectionsUrl(config)
 
   return (
     <section
       id="venue"
-      className="royal-silk-canvas px-4 py-16 sm:px-6 sm:py-20"
+      className="aqua-section-canvas relative overflow-hidden px-5 py-20 text-peacock-950 sm:px-8 sm:py-24"
     >
-      <div className="mx-auto max-w-5xl">
+      <PeacockMandalaSVG
+        className="pointer-events-none absolute -right-36 top-12 h-72 w-72 opacity-[0.12]"
+        strokeColor="#0b2938"
+        accentColor="#1b6d8f"
+      />
+
+      <div className="relative z-10 mx-auto max-w-5xl">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <p className="font-malayalam text-sm font-medium text-sandalwood-700 sm:text-base">
+          <p className="font-malayalam text-sm font-semibold text-[#0b2938]">
             വിവാഹ വേദി
           </p>
-          <h2 className="maroon-foil-text mt-1 font-cinzel text-2xl font-bold tracking-wider sm:text-4xl">
+          <h2 className="mt-1 font-script text-5xl text-[#071b26] sm:text-6xl">
             Wedding Venue
           </h2>
-          <OrnamentalDivider tone="maroon" className="my-5" />
+          <div className="mx-auto mt-3 flex items-center justify-center gap-3">
+            <span className="h-px w-16 bg-peacock-900/40" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-foil-400" />
+            <span className="h-px w-16 bg-peacock-900/40" />
+          </div>
         </motion.div>
 
-        {/* Panoramic Map Showcase with Overlapping Maroon-Gold Venue Strip */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75 }}
-          className="mt-8 overflow-hidden rounded-2xl border-2 border-gold-500/70 bg-maroon-950 shadow-[0_24px_60px_rgba(45,4,13,0.22)]"
+          className="mt-10 overflow-hidden rounded-2xl border-2 border-peacock-900/80 bg-peacock-950 shadow-card"
         >
-          {/* Top Maroon & Gold Venue Banner */}
-          <div className="flex flex-col items-center justify-between gap-4 border-b border-gold-400/40 bg-gradient-to-r from-maroon-950 via-maroon-900 to-maroon-950 px-6 py-5 text-center text-ivory-100 sm:flex-row sm:text-left">
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-300/70 bg-maroon-950 text-gold-300">
+          {/* Midnight Peacock-Navy Header Bar with QR + Directions */}
+          <div className="flex flex-col items-center justify-between gap-5 border-b border-foil-300/40 bg-peacock-900 px-6 py-6 text-center text-aqua-50 sm:flex-row sm:px-8 sm:text-left">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-foil-200/80 bg-peacock-800 text-foil-100">
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <h3
-                  className={`font-cinzel text-lg font-bold sm:text-xl ${
-                    venueSet ? 'text-gold-100' : 'italic text-sandalwood-200'
-                  }`}
-                >
+                <h3 className="font-cinzel text-base font-bold tracking-wide text-foil-100 sm:text-lg">
                   {venueSet ? config.venueName : PLACEHOLDER_LABELS.venueName}
                 </h3>
-                <p
-                  className={`font-cormorant text-base sm:text-lg ${
-                    addressSet ? 'text-ivory-200' : 'italic text-sandalwood-200/85'
-                  }`}
-                >
+                <p className="mt-0.5 font-serif text-base text-aqua-100 sm:text-lg">
                   {addressSet ? config.venueAddress : PLACEHOLDER_LABELS.venueAddress}
                 </p>
               </div>
             </div>
 
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold-sheen relative inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border border-gold-200 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-6 py-2.5 font-cinzel text-xs font-bold uppercase tracking-wider text-maroon-950 shadow-lg transition hover:scale-[1.03]"
-            >
-              <Navigation className="h-3.5 w-3.5" />
-              <span>Get Directions</span>
-              <ExternalLink className="h-3.5 w-3.5 opacity-80" />
-            </a>
+            <div className="flex shrink-0 items-center gap-4">
+              {config.venueQrUrl && (
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Scan for venue location"
+                  className="hidden rounded bg-aqua-50 p-1 shadow sm:block"
+                >
+                  <img
+                    src={config.venueQrUrl}
+                    alt="Venue location QR code"
+                    className="h-12 w-12 object-contain"
+                  />
+                </a>
+              )}
+
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-foil-sheen relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-foil-200 bg-gradient-to-r from-foil-400 via-foil-200 to-foil-400 px-6 py-2.5 font-cinzel text-xs font-bold uppercase tracking-wider text-peacock-950 shadow-lg transition hover:scale-[1.04]"
+              >
+                <Navigation className="h-3.5 w-3.5" />
+                <span>Get Directions</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+              </a>
+            </div>
           </div>
 
-          {/* Full-Width Panoramic Map */}
           <iframe
             title={venueSet ? `${config.venueName} Google Map` : 'Wedding Venue Map'}
             src={embedUrl}
-            className="h-72 w-full border-0 sm:h-96"
+            className="block h-72 w-full border-0 sm:h-96"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
