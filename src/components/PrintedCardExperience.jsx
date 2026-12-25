@@ -2,6 +2,7 @@ import React from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ChevronDown,
+  ChevronsDown,
   Clock,
   MapPin,
   RotateCcw,
@@ -552,6 +553,37 @@ export default function PrintedCardExperience({
           </>
         )}
       </div>
+
+      {/* Animated Move-Down Symbol After Card Opens */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.a
+            href="#couple"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{
+              duration: reducedMotion ? 0.15 : 0.6,
+              delay: reducedMotion ? 0 : 0.75,
+            }}
+            aria-label="Move down to Bride and Groom section"
+            title="Move down"
+            className="group relative z-20 mt-6 flex flex-col items-center gap-1.5 text-foil-200/90 transition hover:text-foil-100"
+          >
+            <motion.span
+              animate={reducedMotion ? undefined : { y: [0, 6, 0] }}
+              transition={
+                reducedMotion
+                  ? undefined
+                  : { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }
+              }
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-foil-200/50 bg-peacock-900/75 shadow-seal backdrop-blur-sm transition group-hover:border-foil-200 group-hover:bg-peacock-900"
+            >
+              <ChevronsDown className="h-5 w-5" strokeWidth={2} />
+            </motion.span>
+          </motion.a>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
